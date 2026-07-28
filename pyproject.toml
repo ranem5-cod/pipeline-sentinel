@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipeline-sentinel"
+version = "0.1.0"
+description = "Agentic log analysis, data pipeline debugging, and alerting"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.9,<3",
+]
+
+[project.optional-dependencies]
+openai = [
+  "openai>=1.60,<3",
+]
+gemini = [
+  "google-genai>=1.0,<2",
+]
+llm = [
+  "pipeline-sentinel[openai,gemini]",
+]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+pipeline-sentinel = "pipeline_sentinel.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline_sentinel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
